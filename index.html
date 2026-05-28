@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Jordi Cuevas — Desarrollador de software. Portfolio personal.">
+  <title>Jordi Cuevas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0c0f14;
+      --surface: #141922;
+      --border: #232a36;
+      --text: #e8ecf4;
+      --muted: #8b95a8;
+      --accent: #5b8def;
+      --accent-soft: rgba(91, 141, 239, 0.12);
+      --radius: 14px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "DM Sans", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 50% at 20% -10%, rgba(91, 141, 239, 0.18), transparent),
+        radial-gradient(ellipse 60% 40% at 90% 100%, rgba(120, 80, 220, 0.1), transparent);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    header {
+      padding: 2rem 0 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    nav {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--text);
+    }
+
+    .hero {
+      padding: 5rem 0 4rem;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .avatar {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      border: 3px solid var(--border);
+      object-fit: cover;
+    }
+
+    .hero-content h1 {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: clamp(2.5rem, 6vw, 3.75rem);
+      font-weight: 400;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-content h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .hero-content .subtitle {
+      font-size: 1.125rem;
+      color: var(--muted);
+      max-width: 32rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+
+    .meta span::before {
+      content: "·";
+      margin-right: 1rem;
+      opacity: 0.4;
+    }
+
+    .meta span:first-child::before {
+      display: none;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 2rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1.25rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: background 0.2s, border-color 0.2s, transform 0.15s;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border: 1px solid var(--accent);
+    }
+
+    .btn-primary:hover {
+      background: #4a7de0;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--muted);
+      background: var(--surface);
+    }
+
+    section {
+      padding: 3rem 0;
+      border-top: 1px solid var(--border);
+    }
+
+    section h2 {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: 1.75rem;
+      font-weight: 400;
+      margin-bottom: 1.5rem;
+    }
+
+    .about p {
+      color: var(--muted);
+      max-width: 38rem;
+      font-size: 1.05rem;
+    }
+
+    .projects {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.5rem;
+      text-decoration: none;
+      color: inherit;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 0.5rem 1rem;
+      align-items: start;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .project-card:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .project-card h3 {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .project-card p {
+      grid-column: 1;
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+
+    .tag {
+      font-size: 0.75rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .contact-links a {
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+
+    .contact-links a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      padding: 2rem 0 3rem;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .badge {
+      display: inline-block;
+      margin-top: 1rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      background: rgba(255, 180, 60, 0.12);
+      border: 1px solid rgba(255, 180, 60, 0.3);
+      color: #f0b84d;
+      font-size: 0.75rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    @media (max-width: 640px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding-top: 3rem;
+      }
+
+      .avatar {
+        margin: 0 auto;
+      }
+
+      .meta, .actions {
+        justify-content: center;
+      }
+
+      nav {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a class="logo" href="#">jordicuevas</a>
+      <nav>
+        <a href="#about">Sobre mí</a>
+        <a href="#projects">Proyectos</a>
+        <a href="#contact">Contacto</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <img
+          class="avatar"
+          src="https://avatars.githubusercontent.com/u/17228189?v=4"
+          alt="Foto de perfil de Jordi Cuevas"
+          width="120"
+          height="120"
+        >
+        <div class="hero-content">
+          <h1>Hola, soy <em>Jordi Cuevas</em></h1>
+          <p class="subtitle">
+            Desarrollador de software apasionado por construir productos web
+            con buena experiencia de usuario. Actualmente en Time Doctor.
+          </p>
+          <div class="meta">
+            <span>Venezuela</span>
+            <span>Disponible para proyectos</span>
+            <span>66 repos públicos</span>
+          </div>
+          <div class="actions">
+            <a class="btn btn-primary" href="https://github.com/jordicuevas" target="_blank" rel="noopener">
+              Ver GitHub
+            </a>
+            <a class="btn btn-secondary" href="mailto:jordicuevas@gmail.com">
+              Contactar
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section id="about">
+        <h2>Sobre mí</h2>
+        <div class="about">
+          <p>
+            Este sitio es un mock inicial para mi portfolio personal en GitHub Pages.
+            Aquí compartiré mis proyectos, experiencia y formas de contacto.
+            Trabajo principalmente con tecnologías web modernas como TypeScript,
+            Angular y Node.js.
+          </p>
+        </div>
+      </section>
+
+      <section id="projects">
+        <h2>Proyectos destacados</h2>
+        <div class="projects">
+          <a class="project-card" href="https://github.com/jordicuevas/ngx-whatsapp-button" target="_blank" rel="noopener">
+            <h3>ngx-whatsapp-button</h3>
+            <p>Librería NPM para mostrar un botón flotante de contacto por WhatsApp.</p>
+            <span class="tag">TypeScript</span>
+          </a>
+          <a class="project-card" href="https://github.com/jordicuevas/geolocation-angular" target="_blank" rel="noopener">
+            <h3>geolocation-angular</h3>
+            <p>Proyecto Angular para obtener geolocalización del usuario.</p>
+            <span class="tag">TypeScript</span>
+          </a>
+          <a class="project-card" href="https://github.com/jordicuevas/Addi-CRM" target="_blank" rel="noopener">
+            <h3>Addi-CRM</h3>
+            <p>Sistema CRM desarrollado con JavaScript.</p>
+            <span class="tag">JavaScript</span>
+          </a>
+        </div>
+      </section>
+
+      <section id="contact">
+        <h2>Contacto</h2>
+        <div class="contact-links">
+          <a href="mailto:jordicuevas@gmail.com">jordicuevas@gmail.com</a>
+          <a href="https://github.com/jordicuevas" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://twitter.com/jordicuevas" target="_blank" rel="noopener">Twitter</a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>© 2026 Jordi Cuevas · Hecho con GitHub Pages</p>
+      <span class="badge">Mock v1</span>
+    </footer>
+  </div>
+</body>
+</html>
